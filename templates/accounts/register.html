@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<h2>Register</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <label>Username:</label><br>
+    <input type="text" name="username"><br><br>
+
+    <label>Email:</label><br>
+    <input type="email" name="email"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password"><br><br>
+
+    <label>Confirm Password:</label><br>
+    <input type="password" name="password2"><br><br>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>Allaqachon hisobingiz bormi? 
+    <a href="{% url 'accounts:login' %}">Login</a>
+</p>
+
+{% endblock %}
